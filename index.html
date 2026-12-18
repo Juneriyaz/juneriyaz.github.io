@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Mohamed Riyaz Rahimaan – Technical Leader, CAE Durability and Digital Twin</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a technical leader in CAE and FEA durability simulation. Dark blue page with an animated network background where a central lead node sends pulses to team nodes. Separate sections for leadership mindset, certifications, technical skills, an alternating experience timeline, featured programs, ventures and a contact block with icon buttons. A looping video shows a rotating Earth with day and night. Similar to a GitHub Pages developer portfolio or online CV.">
+<meta name="claude:search" content="A one-page personal portfolio website for a technical leader in CAE and FEA durability simulation. Dark page over a full-screen looping video of a rotating Earth with day and night and city lights. Separate sections for leadership mindset, certifications, technical skills, an alternating experience timeline, featured programs, ventures and a contact block with icon buttons. A rotating Earth with day and night fills the background behind every section. Similar to a GitHub Pages developer portfolio or online CV.">
 <meta name="description" content="Mohamed Riyaz Rahimaan – Global Domain Lead Digital Twin at Molex. Technical leader with 15+ years of CAE/FEA durability simulation for OEM and Tier-1 automotive programs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;--bg:#0c1322;--ink:#e8edf6;--mute:#9aa7bd;--soft:#c9d3e3;--line:rgba(255,255,255,.09);--glass:rgba(20,30,50,.62);--cyan:#4fd1e0;--blue:#5b8cff;--gold:#f6c343;--grad:linear-gradient(90deg,#4fd1e0,#5b8cff)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
+html{background:#05080f;scroll-behavior:smooth;scroll-padding-top:90px}
+body{margin:0;background:transparent;color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-stretch:110%;font-weight:800;line-height:1.12;margin:0}
 h2{font-size:clamp(30px,4vw,44px);margin:0 auto 44px;text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
 a{color:inherit}
@@ -31,9 +31,13 @@ section.alt{background:rgba(255,255,255,.025);border-block:1px solid rgba(255,25
 <body>
 
 <style>
-#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;background:radial-gradient(ellipse at 50% 0%,#1a2a4a 0%,#0c1322 60%)}
+.bgv{position:fixed;inset:0;z-index:-2;overflow:hidden;background:#05080f}
+.bgv video,.bgv img{width:100%;height:100%;object-fit:cover;display:block}
+.bgv::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,rgba(8,13,25,.25) 0%,rgba(8,13,25,.72) 70%),linear-gradient(rgba(8,13,25,.35),rgba(8,13,25,.55))}
+@media (prefers-reduced-motion:reduce){.bgv video{display:none}}
+@media (prefers-reduced-motion:no-preference){.bgv img{display:none}}
 </style>
-<canvas id="net" aria-hidden="true"></canvas>
+<div class="bgv" aria-hidden="true"><video src="globe.mp4" poster="globe-poster.jpg" autoplay muted loop playsinline preload="auto"></video><img src="globe-poster.jpg" alt=""></div>
 
 <style>
 header{position:sticky;top:14px;z-index:10;padding:0 clamp(12px,3vw,28px)}
@@ -46,7 +50,7 @@ nav a:hover,nav a:focus-visible{color:var(--cyan)}
 </style>
 <header><div class="bar">
   <a class="logo" href="#top">Mohamed Riyaz Rahimaan</a>
-  <nav><a href="#top">Home</a><a href="#story">Story</a><a href="#mindset">Leadership</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#programs">Programs</a><a href="#contact">Contact</a></nav>
+  <nav><a href="#top">Home</a><a href="#mindset">Leadership</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#programs">Programs</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
@@ -74,17 +78,6 @@ nav a:hover,nav a:focus-visible{color:var(--cyan)}
 </div></section>
 
 
-<style>
-#story{padding-top:20px}
-.reel{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(79,209,224,.3);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(79,209,224,.12);aspect-ratio:16/9;background:#06101c}
-.reel video{width:100%;height:100%;object-fit:cover;display:block}
-.cap{text-align:center;color:var(--mute);font-size:15px;margin:18px auto 0;max-width:46em}
-</style>
-<section id="story"><div class="wrap">
-  <h2>My Story</h2>
-  <div class="reel"><video src="globe.mp4" poster="globe-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rotating Earth with day and night sides and city lights on the night side"></video></div>
-  <p class="cap">From CAE engineer in Bangalore (2011) to Global Domain Lead for Digital Twin, leading simulation teams across Europe, Asia and North America.</p>
-</div></section>
 
 <style>
 .mind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
@@ -249,41 +242,5 @@ footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-si
 </div></section>
 <footer>© 2026 Mohamed Riyaz Rahimaan · Technical leadership in CAE durability &amp; digital twin</footer>
 
-<script>
-{
-const c=document.getElementById('net'),x=c.getContext('2d');
-const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let W,H,dpr,hubs=[],nodes=[],pulses=[];
-const COL={hub:'79,209,224',node:'91,140,255',gold:'246,195,67'};
-function init(){
-  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
-  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  const n=Math.round(Math.min(70,W*H/22000));
-  hubs=[{x:W*.5,y:H*.42,r:7,lead:1}];
-  const k=W<700?2:4;
-  for(let i=0;i<k;i++){const a=i/k*Math.PI*2+.6;hubs.push({x:W*.5+Math.cos(a)*W*.3,y:H*.45+Math.sin(a)*H*.3,r:5})}
-  hubs.forEach(h=>{h.bx=h.x;h.by=h.y;h.t=Math.random()*6});
-  nodes=[];for(let i=0;i<n;i++){const h=hubs[1+i%(hubs.length-1)]||hubs[0];nodes.push({x:h.bx+(Math.random()-.5)*W*.35,y:h.by+(Math.random()-.5)*H*.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,h,r:1.6+Math.random()*1.6,g:0})}
-}
-function link(a,b,al,col){x.strokeStyle=`rgba(${col},${al})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
-function frame(t){
-  x.clearRect(0,0,W,H);
-  hubs.forEach((h,i)=>{if(i){h.x=h.bx+Math.sin(t/4000+h.t)*18;h.y=h.by+Math.cos(t/5000+h.t)*14}});
-  nodes.forEach(p=>{if(!still){p.x+=p.vx;p.y+=p.vy;const dx=p.h.x-p.x,dy=p.h.y-p.y,d=Math.hypot(dx,dy);if(d>Math.min(W,H)*.32){p.vx+=dx/d*.02;p.vy+=dy/d*.02}p.vx*=.995;p.vy*=.995;p.g*=.97}});
-  x.lineWidth=1;
-  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110)link(a,b,(1-d/110)*.18,COL.node)}
-  nodes.forEach(p=>link(p,p.h,.07,COL.hub));
-  x.lineWidth=1.4;hubs.slice(1).forEach(h=>link(hubs[0],h,.28,COL.hub));
-  if(!still&&Math.random()<.05){const h=hubs[1+Math.floor(Math.random()*(hubs.length-1))];if(h)pulses.push({a:hubs[0],b:h,s:0,next:1})}
-  pulses=pulses.filter(p=>{p.s+=.012;const px=p.a.x+(p.b.x-p.a.x)*p.s,py=p.a.y+(p.b.y-p.a.y)*p.s;
-    x.fillStyle=`rgba(${COL.gold},.9)`;x.shadowColor=`rgb(${COL.gold})`;x.shadowBlur=12;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;
-    if(p.s>=1){if(p.next){const kids=nodes.filter(n=>n.h===p.b);for(let i=0;i<3&&kids.length;i++){const k=kids[Math.floor(Math.random()*kids.length)];pulses.push({a:p.b,b:k,s:0,next:0})}}else p.b.g=1;return false}return true});
-  nodes.forEach(p=>{x.fillStyle=`rgba(${p.g>.05?COL.gold:COL.node},${.55+p.g*.45})`;x.beginPath();x.arc(p.x,p.y,p.r+p.g*2,0,7);x.fill()});
-  hubs.forEach(h=>{const g=x.createRadialGradient(h.x,h.y,0,h.x,h.y,h.r*5);g.addColorStop(0,`rgba(${COL.hub},.5)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(h.x,h.y,h.r*5,0,7);x.fill();x.fillStyle=`rgb(${h.lead?COL.gold:COL.hub})`;x.beginPath();x.arc(h.x,h.y,h.r,0,7);x.fill()});
-  if(!still)requestAnimationFrame(frame);
-}
-init();addEventListener('resize',()=>{init();if(still)frame(0)});requestAnimationFrame(frame);
-}
-</script>
 </body>
 </html>
