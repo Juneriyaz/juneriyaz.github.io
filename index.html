@@ -3,244 +3,286 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Mohamed Riyaz Rahimaan – CAE Durability Lead and Digital Twin</title>
-<meta name="claude:search" content="A one-page personal portfolio website for a senior CAE and FEA durability engineer moving into engineering leadership. It has a hero with an illustrated stress-contour bracket, plus sections for expertise, experience, ventures, credentials, languages and contact. White page with black type and stress-red and blue accents taken from FEA contour plots. Similar to a GitHub Pages personal site or online CV.">
+<title>Mohamed Riyaz Rahimaan – Technical Leader, CAE Durability and Digital Twin</title>
+<meta name="claude:search" content="A one-page personal portfolio website for a technical leader in CAE and FEA durability simulation. Dark blue page with an animated network background where a central lead node sends pulses to team nodes. Separate sections for leadership mindset, certifications, technical skills, an alternating experience timeline, featured programs, ventures and a contact block with icon buttons. A looping video shows a rotating Earth with day and night. Similar to a GitHub Pages developer portfolio or online CV.">
+<meta name="description" content="Mohamed Riyaz Rahimaan – Global Domain Lead Digital Twin at Molex. Technical leader with 15+ years of CAE/FEA durability simulation for OEM and Tier-1 automotive programs.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0e0f12);--ink:light-dark(#111317,#eef0f3);--mute:light-dark(#5a606b,#a4abb6);--line:light-dark(#e3e5e9,#262a31);--red:light-dark(#d7263d,#ff5a6e);--blue:light-dark(#1f5fbf,#6ea0ff);--band:light-dark(#f4f5f7,#16181d)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:dark;--bg:#0c1322;--ink:#e8edf6;--mute:#9aa7bd;--soft:#c9d3e3;--line:rgba(255,255,255,.09);--glass:rgba(20,30,50,.62);--cyan:#4fd1e0;--blue:#5b8cff;--gold:#f6c343;--grad:linear-gradient(90deg,#4fd1e0,#5b8cff)}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:72px}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Archivo,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-stretch:112%;font-weight:800;line-height:1.05;margin:0}
-h2{font-size:clamp(30px,4.2vw,46px);margin-bottom:28px}
+h1,h2,h3{font-stretch:110%;font-weight:800;line-height:1.12;margin:0}
+h2{font-size:clamp(30px,4vw,44px);margin:0 auto 44px;text-align:center;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;width:fit-content}
 a{color:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,8vw,104px) 0;position:relative}
+section.alt{background:rgba(255,255,255,.025);border-block:1px solid rgba(255,255,255,.04)}
+.card{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(8px);transition:transform .25s,border-color .25s,box-shadow .25s}
+.card:hover{transform:translateY(-5px);border-color:rgba(79,209,224,.4);box-shadow:0 14px 40px rgba(0,0,0,.35)}
+.ic{width:52px;height:52px;display:grid;place-items:center;color:var(--cyan)}
+.ic svg,.si svg{width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;padding:0;list-style:none}
+.tags li{font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid rgba(91,140,255,.35);background:rgba(91,140,255,.1);color:#9db8ff}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
 <style>
-header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-header .wrap{display:flex;align-items:center;gap:20px;height:64px}
-.logo{font-weight:800;font-stretch:118%;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{width:14px;height:14px;background:linear-gradient(135deg,var(--blue),var(--red));display:inline-block}
-nav{margin-left:auto;display:flex;gap:22px;overflow-x:auto}
-nav a{text-decoration:none;color:var(--mute);font-size:15px;white-space:nowrap;padding:10px 0}
-nav a:hover,nav a:focus-visible{color:var(--ink)}
-@media(max-width:820px){nav{display:none}}
+#net{position:fixed;inset:0;width:100%;height:100%;z-index:-1;display:block;background:radial-gradient(ellipse at 50% 0%,#1a2a4a 0%,#0c1322 60%)}
 </style>
-<header><div class="wrap">
-  <a class="logo" href="#top"><i></i>Mohamed Riyaz Rahimaan</a>
-  <nav>
-    <a href="#about">About</a><a href="#expertise">Expertise</a><a href="#experience">Experience</a><a href="#ventures">Ventures</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a>
-  </nav>
+<canvas id="net" aria-hidden="true"></canvas>
+
+<style>
+header{position:sticky;top:14px;z-index:10;padding:0 clamp(12px,3vw,28px)}
+.bar{max-width:1160px;margin:0 auto;display:flex;align-items:center;gap:20px;height:62px;padding:0 24px;border-radius:99px;background:rgba(14,22,40,.8);border:1px solid var(--line);backdrop-filter:blur(14px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+.logo{font-weight:800;font-size:19px;text-decoration:none;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;white-space:nowrap}
+nav{margin-left:auto;display:flex;gap:22px;overflow-x:auto}
+nav a{text-decoration:none;font-size:14.5px;font-weight:600;color:var(--soft);white-space:nowrap;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--cyan)}
+@media(max-width:900px){nav{display:none}}
+</style>
+<header><div class="bar">
+  <a class="logo" href="#top">Mohamed Riyaz Rahimaan</a>
+  <nav><a href="#top">Home</a><a href="#story">Story</a><a href="#mindset">Leadership</a><a href="#certifications">Certifications</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#programs">Programs</a><a href="#contact">Contact</a></nav>
 </div></header>
 
 <style>
-.hero{padding:clamp(40px,6vw,80px) 0 clamp(56px,7vw,90px);border:0}
-.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center}
-.hero h1{font-size:clamp(40px,6.4vw,76px);font-stretch:118%}
-.hero h1 span{display:block;color:var(--mute);font-weight:600;font-size:.42em;margin-top:18px;font-stretch:105%;line-height:1.25}
-.lede{font-size:clamp(17px,1.6vw,19px);max-width:56ch;margin:26px 0 30px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
-.btn.p{background:var(--ink);color:var(--bg)}
-.btn:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px;padding:0;list-style:none}
-.tags li{font-size:14px;padding:5px 11px;border:1px solid var(--line);color:var(--mute)}
-.fig svg{width:100%;height:auto;display:block}
-.fig figcaption{font-size:13px;color:var(--mute);margin-top:6px}
-@media(max-width:860px){.hero .wrap{grid-template-columns:1fr}.fig{order:-1;max-width:520px}}
+.hero{text-align:center;min-height:calc(100vh - 90px);display:grid;place-items:center;padding-top:40px}
+.hero h1{font-size:clamp(42px,7vw,80px);background:linear-gradient(90deg,#5b8cff,#4fd1e0 60%,#3ee0b0);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:6px}
+.sub{font-size:clamp(18px,2.2vw,24px);color:var(--mute);margin:18px auto 0;max-width:30em}
+.focus{color:var(--soft);font-size:15.5px;margin:22px auto 34px;max-width:52em}
+.btns{display:flex;flex-wrap:wrap;justify-content:center;gap:14px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;font-weight:700;text-decoration:none;border-radius:99px;border:1px solid var(--line);background:rgba(20,30,50,.6);transition:transform .2s}
+.btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+.btn.p{background:linear-gradient(90deg,#3b6cf0,#2f55d4);border:0;box-shadow:0 8px 30px rgba(59,108,240,.45)}
+.btn:hover{transform:translateY(-2px)}
+.btn:focus-visible,.soc a:focus-visible{outline:3px solid var(--cyan);outline-offset:3px}
+.quote{margin:46px auto 0;font-size:15px;color:var(--mute);max-width:40em;font-style:italic}
 </style>
 <section class="hero" id="top"><div class="wrap">
-  <div>
-    <h1>Mohamed Riyaz Rahimaan
-      <span>Global Domain Lead, Digital Twin · CAE durability engineer moving into engineering leadership</span></h1>
-    <p class="lede">15+ years turning FEA durability simulation into decisions on cost, timing and warranty risk for OEM and Tier-1 automotive programs, across Germany and India.</p>
-    <div class="btns">
-      <a class="btn p" href="#contact">Get in touch</a>
-      <a class="btn" href="#experience">View experience</a>
-    </div>
-    <ul class="tags">
-      <li>FEA durability</li><li>Thermomechanical analysis</li><li>Exhaust systems</li><li>Digital twin</li><li>Fatigue</li><li>Six Sigma</li><li>Team leadership</li>
-    </ul>
+  <h1>Mohamed Riyaz Rahimaan</h1>
+  <p class="sub">Global Domain Lead – Digital Twin @ Molex | Technical Leader in CAE Durability | Ex Purem by Eberspächer</p>
+  <p class="focus">FEA Durability · Thermomechanical Analysis · Digital Twin · Simulation Governance · Team Building · Program Delivery · OEM &amp; Tier-1 Interface · Six Sigma · MBA with AI</p>
+  <div class="btns">
+    <a class="btn p" href="#contact"><svg viewBox="0 0 24 24"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg>Get in touch</a>
+    <a class="btn" href="#programs"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8M14 8h6v6"/></svg>View programs</a>
   </div>
-  <figure class="fig" aria-label="Illustration of a meshed bracket with a stress contour">
-    <svg viewBox="0 0 520 440" role="img">
-      <defs>
-        <radialGradient id="st" cx="0.33" cy="0.62" r="0.85">
-          <stop offset="0" stop-color="#d7263d"/><stop offset=".14" stop-color="#f07b2a"/><stop offset=".28" stop-color="#f2c12e"/>
-          <stop offset=".44" stop-color="#4cb36a"/><stop offset=".62" stop-color="#2aa6c9"/><stop offset="1" stop-color="#1f5fbf"/>
-        </radialGradient>
-        <pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><path d="M18 0H0V18" fill="none" stroke="#0006" stroke-width=".8"/><path d="M0 18 18 0" stroke="#0003" stroke-width=".6"/></pattern>
-        <clipPath id="br"><path id="shape" d="M40 40h110v230q0 30 30 30h300v100H140Q40 400 40 300Z"/></clipPath>
-      </defs>
-      <g clip-path="url(#br)">
-        <rect width="520" height="440" fill="url(#st)"/>
-        <rect width="520" height="440" fill="url(#mesh)"/>
-      </g>
-      <use href="#shape" fill="none" stroke="currentColor" stroke-width="2.5"/>
-      <circle cx="95" cy="90" r="18" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
-      <circle cx="430" cy="350" r="18" fill="var(--bg)" stroke="currentColor" stroke-width="2"/>
-      <g fill="none" stroke="currentColor" stroke-width="1.5"><path d="M160 300 230 220h70"/><path d="M480 300v-60h-60"/></g>
-      <text x="236" y="212" font-size="15" font-weight="700" fill="currentColor">σ max at fillet</text>
-      <text x="350" y="232" font-size="15" fill="currentColor">Load path</text>
-      <g transform="translate(250 40)">
-        <rect width="220" height="12" fill="url(#lg)"/>
-        <linearGradient id="lg"><stop offset="0" stop-color="#1f5fbf"/><stop offset=".3" stop-color="#2aa6c9"/><stop offset=".5" stop-color="#4cb36a"/><stop offset=".7" stop-color="#f2c12e"/><stop offset=".85" stop-color="#f07b2a"/><stop offset="1" stop-color="#d7263d"/></linearGradient>
-        <text y="32" font-size="13" fill="currentColor">Low</text><text x="220" y="32" font-size="13" fill="currentColor" text-anchor="end">High von Mises</text>
-      </g>
-    </svg>
-    <figcaption>Illustration of a meshed bracket with a von Mises stress contour</figcaption>
-  </figure>
+  <p class="quote">Turning simulation into decisions on cost, timing and risk, and building the teams that make that happen.</p>
+</div></section>
+
+
+<style>
+#story{padding-top:20px}
+.reel{position:relative;border-radius:22px;overflow:hidden;border:1px solid rgba(79,209,224,.3);box-shadow:0 20px 60px rgba(0,0,0,.5),0 0 60px rgba(79,209,224,.12);aspect-ratio:16/9;background:#06101c}
+.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.cap{text-align:center;color:var(--mute);font-size:15px;margin:18px auto 0;max-width:46em}
+</style>
+<section id="story"><div class="wrap">
+  <h2>My Story</h2>
+  <div class="reel"><video src="globe.mp4" poster="globe-poster.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Rotating Earth with day and night sides and city lights on the night side"></video></div>
+  <p class="cap">From CAE engineer in Bangalore (2011) to Global Domain Lead for Digital Twin, leading simulation teams across Europe, Asia and North America.</p>
 </div></section>
 
 <style>
-.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:clamp(24px,5vw,72px)}
-.two p{margin:0 0 16px;max-width:66ch}
-.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:28px}
-.stats div{background:var(--bg);padding:18px}
-.stats b{display:block;font-size:clamp(30px,4vw,44px);font-stretch:115%;line-height:1;color:var(--red)}
-.stats span{font-size:14px;color:var(--mute)}
-@media(max-width:760px){.two{grid-template-columns:1fr}}
+.mind{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:20px}
+.mind .card{padding:30px 26px}
+.mind .ic{color:var(--gold);margin-bottom:18px;width:46px;height:46px}
+.mind h3{font-size:19px;margin-bottom:10px}
+.mind p{margin:0;color:var(--soft);font-size:15px}
 </style>
-<section id="about"><div class="wrap two">
-  <h2>Engineering depth, framed in business terms</h2>
-  <div>
-    <p>I'm a senior CAE/FEA engineer at Molex in Germany, where I lead the global Digital Twin domain. My core work is durability simulation: thermomechanical and fatigue analysis for automotive systems, including exhaust systems.</p>
-    <p>I've supported programs for OEMs and Tier-1 suppliers such as ZF Group, Audi, Renault, Daimler, Stellantis, Ford and JLR. Before that, I managed a team of six CAE engineers, handling planning, resourcing, budgets, quality reviews and the customer interface. I've worked between Germany and India since 2013.</p>
-    <p>I'm now building toward engineering and business leadership. I'm studying for an MBA with AI and working on how simulation results become decisions about cost, timing and risk.</p>
-    <div class="stats">
-      <div><b>15+</b><span>years in CAE / FEA</span></div>
-      <div><b>7</b><span>OEM and Tier-1 clients named above</span></div>
-      <div><b>4</b><span>regional simulation nodes I lead</span></div>
-    </div>
+<section id="mindset"><div class="wrap">
+  <h2>Technical Leadership Mindset</h2>
+  <div class="mind">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3v18M3 12h18"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Set direction, then standardise</h3><p>Own technical direction, standards and review governance, so four regional teams make consistent decisions.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 4a3 3 0 0 1 0 6M18 14c2 .7 3 2.6 3 6"/></svg></div><h3>Grow people deliberately</h3><p>Build regional simulation experts through a capability roadmap measured against a proficiency framework.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19h16M6 15l4-4 3 3 5-6"/><path d="M14 8h4v4"/></svg></div><h3>Translate engineering into business</h3><p>Frame durability results in terms of cost, timing and warranty risk that program leaders can act on.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Own the outcome</h3><p>Take decisions in-house: lead the shift from outsourced to internal FEA and bring simulation earlier into product development.</p></div>
   </div>
 </div></section>
 
 <style>
-.band{background:var(--band)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:20px}
-.card{background:var(--bg);border:1px solid var(--line);padding:24px}
-.card h3{font-size:20px;margin-bottom:10px}
-.card p{margin:0;color:var(--mute);font-size:15.5px}
-.tools{margin-top:32px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.tools b{margin-right:6px}
-.tools span{padding:6px 12px;background:var(--bg);border:1px solid var(--line);font-size:14px}
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:20px}
+.certs .card{padding:30px 22px;text-align:center}
+.certs .ic{margin:0 auto 16px;width:44px;height:44px}
+.certs h3{font-size:17px}
+.certs .by{color:var(--blue);font-weight:600;font-size:14.5px;margin:8px 0 4px}
+.certs .st{font-size:13.5px;color:var(--mute)}
+.certs .now .st{color:#3ee0b0;font-weight:700}
 </style>
-<section id="expertise" class="band"><div class="wrap">
-  <h2>Expertise</h2>
-  <div class="grid" id="exp"></div>
-  <div class="tools"><b>Tools</b><span>Abaqus</span><span>HyperWorks</span><span>OptiStruct</span><span>NASTRAN</span><span>MSC</span><span>CAEFatigue</span></div>
-</div></section>
-
-<style>
-.tl{list-style:none;margin:0;padding:0;border-left:3px solid var(--ink)}
-.tl>li{position:relative;padding:0 0 36px 28px}
-.tl>li::before{content:"";position:absolute;left:-9px;top:6px;width:15px;height:15px;background:var(--bg);border:3px solid var(--red)}
-.tl .when{font-size:14px;color:var(--mute)}
-.tl h3{font-size:clamp(20px,2.2vw,24px);margin:4px 0 2px}
-.tl .org{font-weight:600;color:var(--blue);margin-bottom:8px}
-.tl ul{margin:0;padding-left:18px;max-width:72ch}
-.note{font-size:13px;color:var(--mute);margin:-14px 0 28px}
-</style>
-<section id="experience"><div class="wrap">
-  <h2>Experience</h2>
-  <ol class="tl" id="tl"></ol>
-</div></section>
-
-<section id="ventures" class="band"><div class="wrap">
-  <h2>Ventures and advisory</h2>
-  <div class="grid" id="ven"></div>
-</div></section>
-
-<style>
-.cred{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 40px}
-.cred div{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.cred em{font-style:normal;font-size:14px;color:var(--mute);text-align:right;white-space:nowrap}
-.cred .now em{color:var(--red);font-weight:700}
-.langs{margin-top:44px}
-.lang{display:grid;grid-template-columns:8em minmax(0,1fr) 7em;gap:14px;align-items:center;margin:12px 0}
-.bar{height:10px;background:var(--line)}.bar i{display:block;height:100%;background:var(--blue)}
-.lang span:last-child{font-size:14px;color:var(--mute)}
-</style>
-<section id="credentials"><div class="wrap">
-  <h2>Credentials and learning</h2>
-  <div class="cred" id="cred"></div>
-  <div class="langs">
-    <h3 style="font-size:22px">Languages</h3>
-    <div id="lang"></div>
+<section id="certifications" class="alt"><div class="wrap">
+  <h2>Certifications &amp; Education</h2>
+  <div class="certs">
+    <div class="card now"><div class="ic"><svg viewBox="0 0 24 24"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5M22 9v6"/></svg></div><h3>MBA with AI for Working Professionals</h3><div class="by">IIM Sirmaur</div><div class="st">In progress · to Feb 2029</div></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg></div><h3>Six Sigma Green Belt</h3><div class="by">Lean Six Sigma</div><div class="st">Certified</div></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4M8 11h6M11 8v6"/></svg></div><h3>8D Problem Solving</h3><div class="by">Structured root cause</div><div class="st">Certified</div></div>
+    <div class="card now"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4M8 15l2 2 4-4"/></svg></div><h3>Project Management Professional</h3><div class="by">PMI · PMP</div><div class="st">Preparing</div></div>
   </div>
 </div></section>
 
 <style>
-#contact{background:var(--ink);color:var(--bg);border:0}
-#contact h2{font-size:clamp(36px,5.5vw,64px);font-stretch:118%}
-#contact p{max-width:60ch;font-size:18px;opacity:.85}
-.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1px;background:color-mix(in srgb,var(--bg) 25%,transparent);margin-top:34px}
-.links a,.links div{background:var(--ink);padding:22px;text-decoration:none;display:block}
-.links small{display:block;font-size:13px;opacity:.65;margin-bottom:4px}
-.links a:hover strong{color:var(--red)}
-footer{background:var(--ink);color:var(--bg);opacity:.95;font-size:13px;padding:24px 0;border-top:1px solid color-mix(in srgb,var(--bg) 20%,transparent)}
+.skills{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,170px),1fr));gap:18px}
+.skills .card{padding:26px 14px;text-align:center}
+.si{width:44px;height:44px;margin:0 auto 14px;color:var(--cyan)}
+.skills h3{font-size:16px}
+.skills span{display:block;font-size:13.5px;color:var(--mute);margin-top:6px}
+.tool{margin-top:34px;text-align:center}
+.tool .tags{justify-content:center}
+</style>
+<section id="skills"><div class="wrap">
+  <h2>Technical &amp; Leadership Skills</h2>
+  <div class="skills">
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8M14 8h6v6"/></svg></div><h3>Durability &amp; Fatigue</h3><span>Core expertise</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg></div><h3>Thermomechanical</h3><span>Transient &amp; steady state</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><path d="M3 12c3-6 6-6 9 0s6 6 9 0"/></svg></div><h3>Modal &amp; Random</h3><span>NVH &amp; vibration loads</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="7" height="7" rx="1.5"/><rect x="14" y="13" width="7" height="7" rx="1.5"/><path d="M10 7.5h4a3 3 0 0 1 3 3V13M14 16.5h-4a3 3 0 0 1-3-3V11"/></svg></div><h3>Digital Twin</h3><span>Global domain lead</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></div><h3>Simulation Governance</h3><span>Standards &amp; reviews</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4a3 3 0 0 1 0 6M18 14c2 .7 3 2.6 3 6"/></svg></div><h3>Team Leadership</h3><span>Hiring, mentoring, growth</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></div><h3>Program Delivery</h3><span>Planning to SOP sign-off</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><path d="M8 12h8M12 8v8"/><circle cx="12" cy="12" r="9"/></svg></div><h3>Process Automation</h3><span>Simulation workflows</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 0 1 14-5.3M20 12a8 8 0 0 1-14 5.3"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></div><h3>Six Sigma &amp; 8D</h3><span>Continuous improvement</span></div>
+    <div class="card"><div class="si"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Customer Interface</h3><span>German OEMs &amp; Tier-1s</span></div>
+  </div>
+  <div class="tool"><ul class="tags"><li>Abaqus</li><li>HyperWorks</li><li>OptiStruct</li><li>NASTRAN</li><li>MSC Patran</li><li>CAEFatigue</li><li>ANSYS Workbench</li><li>CATIA V5</li><li>VBA</li></ul></div>
+</div></section>
+
+<style>
+.tl{position:relative;list-style:none;margin:0;padding:0}
+.tl::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:2px;transform:translateX(-1px);background:linear-gradient(var(--cyan),var(--blue),#3ee0b0)}
+.tl>li{position:relative;width:50%;padding:0 44px 34px 0}
+.tl>li:nth-child(even){margin-left:50%;padding:0 0 34px 44px}
+.tl>li::after{content:"";position:absolute;top:28px;right:-8px;width:16px;height:16px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(79,209,224,.2),0 0 18px var(--cyan)}
+.tl>li:nth-child(even)::after{left:-8px;right:auto}
+.tl .card{padding:22px 24px}
+.tl .top{display:flex;gap:12px;align-items:center}
+.tl .ic{width:40px;height:40px;padding:8px;border-radius:10px;background:rgba(91,140,255,.15);color:var(--blue);flex:none}
+.tl h3{font-size:18px}
+.tl .org{color:var(--blue);font-weight:600;font-size:14.5px;margin-top:10px}
+.tl .when{color:var(--mute);font-size:13.5px;margin:2px 0 10px}
+.tl ul{margin:0;padding-left:18px;color:var(--soft);font-size:14.5px}
+.tl ul li{margin-bottom:4px}
+@media(max-width:820px){.tl::before{left:8px}.tl>li,.tl>li:nth-child(even){width:auto;margin-left:0;padding:0 0 26px 36px}.tl>li::after,.tl>li:nth-child(even)::after{left:0;right:auto}}
+</style>
+<section id="experience" class="alt"><div class="wrap">
+  <h2>Professional Experience</h2>
+  <ol class="tl">
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div><h3>Global Domain Lead – Digital Twin</h3></div><div class="org">Molex · Hannover, Germany</div><div class="when">Jun 2026 – Present</div><ul><li>Lead the global simulation domain across four regional nodes in Europe, Asia and North America</li><li>Own technical direction, standards and review governance</li><li>Build regional simulation experts through a capability roadmap</li><li>Drive the shift from outsourced to in-house structural FEA</li></ul></div></li>
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="7" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 4a3 3 0 0 1 0 6M18 14c2 .7 3 2.6 3 6"/></svg></div><h3>Lead CAE Engineer – Cross-Functional Programs</h3></div><div class="org">Molex · Hannover, Germany</div><div class="when">Nov 2024 – May 2026</div><ul><li>Led CAE across cross-functional automotive electronics programs</li></ul></div></li>
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M9 9h6v6H9zM9 1v3M15 1v3M9 20v3M15 20v3M1 9h3M1 15h3M20 9h3M20 15h3"/></svg></div><h3>CAE Engineer | Technical Project Lead</h3></div><div class="org">Molex · Hannover, Germany</div><div class="when">Apr 2023 – Oct 2024</div><ul><li>Connected vehicle systems: automotive electronics product engineering and development</li></ul></div></li>
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 15h4l2-4h6l2 4h4M5 19a2 2 0 1 0 0-.1M19 19a2 2 0 1 0 0-.1"/></svg></div><h3>Engineering Project Lead Consultant – CAE &amp; Durability</h3></div><div class="org">Purem by Eberspächer · Esslingen, Germany</div><div class="when">Mar 2019 – Dec 2022</div><ul><li>Durability project lead for exhaust systems: Renault, Stellantis, Ford, JLR and Daimler</li><li>Owned design maturity releases from milestone planning to sign-off</li><li>Led internal standards and simulation process automation</li><li>Worked at the German customer interface under a German contract</li></ul></div></li>
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><h3>Engineering Manager (CAE)</h3></div><div class="org">Ambigai Consultancy Services · Chennai, India</div><div class="when">Apr 2017 – Mar 2019</div><ul><li>Managed 6 CAE engineers on German and US automotive projects</li><li>Owned resource planning, allocation, budget estimation and quality reviews</li><li>Primary contact for customers and onsite coordinators</li></ul></div></li>
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 2l3 7h7l-5.5 4.5L18.5 21 12 16.5 5.5 21l2-7.5L2 9h7z"/></svg></div><h3>Technical Team Lead</h3></div><div class="org">Ambigai Consultancy Services · Chennai, India</div><div class="when">May 2015 – Mar 2017</div><ul><li>Promoted on technical excellence and customer trust from Germany onsite work</li><li>Led durability workflows for ZF Group and Eberspächer accounts</li><li>Mentored junior engineers</li></ul></div></li>
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 17l5-5 4 4 8-8M14 8h6v6"/></svg></div><h3>Senior CAE Engineer</h3></div><div class="org">Ambigai Consultancy Services · Chennai, India</div><div class="when">Oct 2013 – Apr 2015</div><ul><li>Founding team member; helped onboard German automotive clients</li><li>Exhaust durability for Audi, Renault and Daimler via Eberspächer</li></ul></div></li>
+    <li><div class="card"><div class="top"><div class="ic"><svg viewBox="0 0 24 24"><path d="M10 2v6L4 20a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2L14 8V2M8 2h8"/></svg></div><h3>Application Engineer – CAE</h3></div><div class="org">ProSIM R&amp;D · Bangalore, India</div><div class="when">2011 – 2013</div><ul><li>Seconded to National Engineering Industries: bearing fatigue and contact analysis</li><li>Seconded to Atlas Copco GECIA: compressor structure static analysis</li></ul></div></li>
+  </ol>
+</div></section>
+
+<style>
+.proj{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.proj .card{padding:28px 26px;display:flex;flex-direction:column}
+.proj .card.on{border-color:rgba(62,224,176,.55)}
+.proj h3{font-size:19px;display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.badge{font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#22c08a;color:#06281c}
+.proj p{color:var(--soft);font-size:15px;margin:14px 0 0}
+.proj .tags{margin-top:auto;padding-top:18px}
+</style>
+<section id="programs"><div class="wrap">
+  <h2>Featured Programs</h2>
+  <div class="proj">
+    <div class="card on"><h3>Global Simulation Capability Roadmap <span class="badge">Ongoing</span></h3><p>Building and mentoring simulation experts across four regional engineering nodes in Europe, Asia and North America, tracked against a defined proficiency framework.</p><ul class="tags"><li>Leadership</li><li>Capability building</li><li>Governance</li></ul></div>
+    <div class="card on"><h3>In-house Structural FEA <span class="badge">Ongoing</span></h3><p>Moving structural FEA from outsourced suppliers to internal teams, so analysis-led decisions are owned in-house and simulation enters product development earlier.</p><ul class="tags"><li>Strategy</li><li>Digital Twin</li><li>Structural FEA</li></ul></div>
+    <div class="card"><h3>Exhaust System Durability – OEM Programs</h3><p>Durability project lead for the exhaust systems unit at Purem by Eberspächer, owning design maturity releases for Renault, Stellantis, Ford, JLR and Daimler programs from RFI to SOP.</p><ul class="tags"><li>Abaqus</li><li>OptiStruct</li><li>CAEFatigue</li><li>Thermomechanical</li></ul></div>
+    <div class="card"><h3>Simulation Standards &amp; Automation</h3><p>Led internal engineering standards and automated simulation processes to make durability results consistent and faster to deliver across parallel projects.</p><ul class="tags"><li>Process automation</li><li>Standards</li><li>HyperWorks</li></ul></div>
+    <div class="card"><h3>Offshore CAE Team Build-out</h3><p>Founding team member who grew into engineering manager, leading six CAE engineers for German and US automotive clients, including resourcing, budgets and quality reviews.</p><ul class="tags"><li>Team building</li><li>Budgeting</li><li>Customer interface</li></ul></div>
+    <div class="card"><h3>EV Knowledge Series (2020)</h3><p>Ran a weekly virtual knowledge series for 50+ mid-level and senior engineers on AI, ADAS and battery management systems for two-wheeler EV platforms.</p><ul class="tags"><li>Community</li><li>EV</li><li>Battery systems</li><li>ADAS</li></ul></div>
+  </div>
+</div></section>
+
+<style>
+.ven{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+.ven .card{padding:30px 26px}
+.ven .ic{color:var(--gold);width:44px;height:44px;margin-bottom:18px}
+.ven h3{font-size:18px}
+.ven .when{font-size:13.5px;color:var(--blue);font-weight:600;margin:6px 0 10px}
+.ven p{margin:0;color:var(--soft);font-size:15px}
+</style>
+<section id="ventures" class="alt"><div class="wrap">
+  <h2>Entrepreneurship &amp; Advisory</h2>
+  <div class="ven">
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2M14 4c3-1 6-1 6-1s0 3-1 6l-7 7-5-5z"/><circle cx="15" cy="9" r="1.5"/></svg></div><h3>Co-founder, EASITEQ Engineering Services</h3><div class="when">Jun 2019 – Dec 2022</div><p>Deep-tech engineering firm for AI, ADAS and battery pack technology in two-wheeler EVs, giving end-to-end R&amp;D support to early-stage startups.</p></div>
+    <div class="card"><div class="ic"><svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg></div><h3>Strategic Advisor, EU Business Development &amp; Operations</h3><div class="when">Dec 2025 – Present</div><p>Voluntary role with a family-owned SME in Germany: EU market strategy, financial planning and governance, compliance oversight and operational coordination.</p></div>
+  </div>
+</div></section>
+
+<style>
+#contact{text-align:center}
+#contact h2{margin-bottom:22px}
+.lead{max-width:44em;margin:0 auto;color:var(--soft);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin:42px 0 32px}
+.chip{display:inline-flex;align-items:center;gap:12px;padding:15px 26px;border-radius:99px;text-decoration:none;background:var(--glass);border:1px solid var(--line);transition:border-color .2s}
+.chip:hover{border-color:var(--cyan)}
+.chip svg,.soc svg{width:20px;height:20px;fill:currentColor;color:var(--blue);flex:none}
+.soc{display:flex;justify-content:center;gap:16px}
+.soc a{width:58px;height:58px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:var(--glass);transition:all .2s}
+.soc a:hover{background:var(--cyan);border-color:var(--cyan);box-shadow:0 0 26px rgba(79,209,224,.55)}
+.soc a:hover svg{color:#0c1322}
+.langs{margin-top:40px;color:var(--mute);font-size:15px}
+.langs b{color:var(--ink)}
+footer{border-top:1px solid var(--line);padding:26px 0;text-align:center;font-size:13px;color:var(--mute);background:rgba(0,0,0,.2)}
 </style>
 <section id="contact"><div class="wrap">
-  <h2>Let's talk</h2>
-  <p>Open to conversations on CAE durability, digital-twin strategy, technical program management and engineering leadership roles in Germany and Europe.</p>
-  <div class="links">
-    <a href="mailto:r.riyaz06@gmail.com"><small>Email</small><strong>r.riyaz06@gmail.com</strong></a>
-    <a href="https://www.linkedin.com/in/mohamedriyazrahimaan/"><small>LinkedIn</small><strong>in/mohamedriyazrahimaan</strong></a>
-    <div><small>Location</small><strong>Hildesheim area, Germany</strong></div>
+  <h2>Let's Connect</h2>
+  <p class="lead">Global Domain Lead – Digital Twin at Molex while pursuing an MBA with AI at IIM Sirmaur.<br>Open to conversations on CAE durability, digital-twin strategy and technical leadership roles in Germany and Europe.</p>
+  <div class="chips">
+    <a class="chip" href="mailto:r.riyaz06@gmail.com"><svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.4l8 5.2 8-5.2V7zm16 2.8-8 5.2-8-5.2V17h16z"/></svg>r.riyaz06@gmail.com</a>
+    <a class="chip" href="tel:+4915510363115"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg>+49 155 10363115</a>
+    <span class="chip"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z"/></svg>Hildesheim, Germany</span>
   </div>
+  <div class="soc">
+    <a href="https://www.linkedin.com/in/mohamedriyazrahimaan/" aria-label="LinkedIn"><svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.5h4V21H3zM9.5 9.5h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5.1c0-1.22-.02-2.79-1.7-2.79-1.7 0-1.96 1.33-1.96 2.7V21h-4z"/></svg></a>
+    <a href="https://github.com/Juneriyaz" aria-label="GitHub"><svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.4-5.26 5.69.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg></a>
+    <a href="https://juneriyaz.github.io/" aria-label="Website"><svg viewBox="0 0 24 24" style="fill:none;stroke:currentColor;stroke-width:2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></a>
+  </div>
+  <p class="langs"><b>Languages:</b> English (Professional) · German (B1, working toward B2)</p>
 </div></section>
-<footer><div class="wrap">© 2026 Mohamed Riyaz Rahimaan</div></footer>
+<footer>© 2026 Mohamed Riyaz Rahimaan · Technical leadership in CAE durability &amp; digital twin</footer>
 
 <script>
 {
-const exp=[
- ["Durability simulation","Fatigue life and durability assessment of automotive components, from load cases to pass/fail decisions."],
- ["Thermomechanical analysis","Coupled thermal and structural analysis for hot-end parts, including exhaust systems."],
- ["Digital twin","Leading the global Digital Twin domain at Molex, linking simulation to product and process decisions."],
- ["Program delivery","Planning, estimation, resourcing and customer interface for CAE projects with OEMs and Tier-1s."],
- ["Quality and problem solving","Six Sigma Green Belt and 8D methods applied to root cause and design improvement."],
- ["Cross-cultural teams","Delivery across Germany and India, plus a background in consulting."]
-];
-document.getElementById('exp').innerHTML=exp.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-const tl=[
- ["Jun 2026 – present","Global Domain Lead – Digital Twin","Molex · Hannover, Germany",["Lead the global simulation domain across four regional engineering nodes in Europe, Asia and North America: technical direction, standards and review governance","Build and mentor regional simulation SMEs through a capability roadmap tracked against a proficiency framework","Drive the shift from outsourced to in-house structural FEA","Partner with design and engineering leadership to bring simulation earlier into product development"]],
- ["Nov 2024 – May 2026","Lead CAE Engineer – Cross-Functional Programs","Molex · Hannover, Germany",["Led CAE across cross-functional automotive electronics programs"]],
- ["Apr 2023 – Oct 2024","CAE Engineer | Technical Project Lead","Molex · Hannover, Germany",["Transport Innovation System / Connected Vehicle System: automotive electronics product engineering and development"]],
- ["Mar 2019 – Dec 2022","Engineering Project Lead Consultant – CAE & Durability","Purem by Eberspächer · Esslingen, Germany",["Durability project lead for the exhaust systems product engineering unit, supporting Renault, Stellantis, Ford, JLR and Daimler programs","Project owner for design maturity releases, from milestone planning to sign-off","Led internal engineering standards and simulation process automation","Worked at the German customer interface under a German work contract"]],
- ["Apr 2017 – Mar 2019","Engineering Manager (CAE)","Ambigai Consultancy Services · Chennai, India",["Managed 6 CAE engineers on German and US automotive client projects","Owned resource planning, allocation, budget estimation and quality reviews","Primary contact for customers and onsite coordinators"]],
- ["May 2015 – Mar 2017","Technical Team Lead","Ambigai Consultancy Services · Chennai, India",["Led durability workflows: modal, random, design optimisation and transient/steady-state thermomechanical analysis","Delivered for ZF Group and Eberspächer accounts; mentored junior engineers"]],
- ["Oct 2013 – Apr 2015","Senior CAE Engineer","Ambigai Consultancy Services · Chennai, India",["Founding team member; helped onboard new German automotive clients","Exhaust system durability for Audi, Renault and Daimler via Eberspächer, Esslingen, with onsite work in Germany"]],
- ["2011 – 2013","Application Engineer – CAE","ProSIM R&D · Bangalore, India",["Seconded to National Engineering Industries, Jaipur: bearing fatigue life, stiffness and contact pressure","Seconded to Atlas Copco GECIA, Pune: linear and non-linear static analysis of compressor structures (lifting, seismic, wind, transport)"]]
-];
-document.getElementById('tl').innerHTML=tl.map(([w,r,o,b])=>`<li><div class="when">${w}</div><h3>${r}</h3><div class="org">${o}</div><ul>${b.map(x=>`<li>${x}</li>`).join('')}</ul></li>`).join('');
-
-const ven=[
- ["Co-founder, EASITEQ Engineering Services · 2019–2022","Deep-tech engineering firm for AI, ADAS and battery pack technology in two-wheeler EVs, giving R&D support to early-stage startups. Ran a weekly knowledge series for 50+ mid-level and senior engineers in 2020."],
- ["Strategic Advisor, EU Business Development & Operations · since Dec 2025","Voluntary role with a family-owned SME in Germany: EU market strategy, financial planning and governance, compliance oversight and operational coordination."],
- ["Independent CAE services (in development)","Fixed-scope durability work for Mittelstand suppliers: simulation second-opinion reports, CAE screening and methodology workshops."]
-];
-document.getElementById('ven').innerHTML=ven.map(([t,d])=>`<div class="card"><h3>${t}</h3><p>${d}</p></div>`).join('');
-
-const cred=[
- ["MBA with AI for Working Professionals, IIM Sirmaur","In progress · to Feb 2029",1],
- ["Six Sigma Green Belt","Certified"],
- ["8D Problem Solving","Certified"],
- ["PMP","Preparing",1],
- ["Six Sigma Black Belt","Next"],
- ["Engineering degree","Add institution and year"]
-];
-document.getElementById('cred').innerHTML=cred.map(([t,s,n])=>`<div class="${n?'now':''}"><span>${t}</span><em>${s}</em></div>`).join('');
-
-const lang=[["English","Professional",90],["German","B1 → B2",45]];
-document.getElementById('lang').innerHTML=lang.map(([l,s,p])=>`<div class="lang"><span>${l}</span><div class="bar"><i style="width:${p}%"></i></div><span>${s}</span></div>`).join('');
+const c=document.getElementById('net'),x=c.getContext('2d');
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let W,H,dpr,hubs=[],nodes=[],pulses=[];
+const COL={hub:'79,209,224',node:'91,140,255',gold:'246,195,67'};
+function init(){
+  dpr=Math.min(devicePixelRatio||1,2);W=innerWidth;H=innerHeight;
+  c.width=W*dpr;c.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
+  const n=Math.round(Math.min(70,W*H/22000));
+  hubs=[{x:W*.5,y:H*.42,r:7,lead:1}];
+  const k=W<700?2:4;
+  for(let i=0;i<k;i++){const a=i/k*Math.PI*2+.6;hubs.push({x:W*.5+Math.cos(a)*W*.3,y:H*.45+Math.sin(a)*H*.3,r:5})}
+  hubs.forEach(h=>{h.bx=h.x;h.by=h.y;h.t=Math.random()*6});
+  nodes=[];for(let i=0;i<n;i++){const h=hubs[1+i%(hubs.length-1)]||hubs[0];nodes.push({x:h.bx+(Math.random()-.5)*W*.35,y:h.by+(Math.random()-.5)*H*.4,vx:(Math.random()-.5)*.25,vy:(Math.random()-.5)*.25,h,r:1.6+Math.random()*1.6,g:0})}
+}
+function link(a,b,al,col){x.strokeStyle=`rgba(${col},${al})`;x.beginPath();x.moveTo(a.x,a.y);x.lineTo(b.x,b.y);x.stroke()}
+function frame(t){
+  x.clearRect(0,0,W,H);
+  hubs.forEach((h,i)=>{if(i){h.x=h.bx+Math.sin(t/4000+h.t)*18;h.y=h.by+Math.cos(t/5000+h.t)*14}});
+  nodes.forEach(p=>{if(!still){p.x+=p.vx;p.y+=p.vy;const dx=p.h.x-p.x,dy=p.h.y-p.y,d=Math.hypot(dx,dy);if(d>Math.min(W,H)*.32){p.vx+=dx/d*.02;p.vy+=dy/d*.02}p.vx*=.995;p.vy*=.995;p.g*=.97}});
+  x.lineWidth=1;
+  for(let i=0;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const a=nodes[i],b=nodes[j],d=Math.hypot(a.x-b.x,a.y-b.y);if(d<110)link(a,b,(1-d/110)*.18,COL.node)}
+  nodes.forEach(p=>link(p,p.h,.07,COL.hub));
+  x.lineWidth=1.4;hubs.slice(1).forEach(h=>link(hubs[0],h,.28,COL.hub));
+  if(!still&&Math.random()<.05){const h=hubs[1+Math.floor(Math.random()*(hubs.length-1))];if(h)pulses.push({a:hubs[0],b:h,s:0,next:1})}
+  pulses=pulses.filter(p=>{p.s+=.012;const px=p.a.x+(p.b.x-p.a.x)*p.s,py=p.a.y+(p.b.y-p.a.y)*p.s;
+    x.fillStyle=`rgba(${COL.gold},.9)`;x.shadowColor=`rgb(${COL.gold})`;x.shadowBlur=12;x.beginPath();x.arc(px,py,2.6,0,7);x.fill();x.shadowBlur=0;
+    if(p.s>=1){if(p.next){const kids=nodes.filter(n=>n.h===p.b);for(let i=0;i<3&&kids.length;i++){const k=kids[Math.floor(Math.random()*kids.length)];pulses.push({a:p.b,b:k,s:0,next:0})}}else p.b.g=1;return false}return true});
+  nodes.forEach(p=>{x.fillStyle=`rgba(${p.g>.05?COL.gold:COL.node},${.55+p.g*.45})`;x.beginPath();x.arc(p.x,p.y,p.r+p.g*2,0,7);x.fill()});
+  hubs.forEach(h=>{const g=x.createRadialGradient(h.x,h.y,0,h.x,h.y,h.r*5);g.addColorStop(0,`rgba(${COL.hub},.5)`);g.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=g;x.beginPath();x.arc(h.x,h.y,h.r*5,0,7);x.fill();x.fillStyle=`rgb(${h.lead?COL.gold:COL.hub})`;x.beginPath();x.arc(h.x,h.y,h.r,0,7);x.fill()});
+  if(!still)requestAnimationFrame(frame);
+}
+init();addEventListener('resize',()=>{init();if(still)frame(0)});requestAnimationFrame(frame);
 }
 </script>
 </body>
